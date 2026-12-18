@@ -1,0 +1,8 @@
+# Automatically generated monitoring reports
+reports/system_health_*.txt
+
+# Automatically generated security audit reports
+reports/security_audit_*.txt
+
+# Cron execution logs
+logs/*.log
