@@ -30,7 +30,7 @@ echo "---------- FIREWALL STATUS ----------" | tee -a "$REPORT"
 
 if systemctl is-active --quiet firewalld; then
     echo "STATUS: Firewall is active" | tee -a "$REPORT"
-    sudo firewall-cmd --get-active-zones | tee -a "$REPORT"
+    firewall-cmd --get-active-zones | tee -a "$REPORT"
 else
     echo "WARNING: Firewall is inactive" | tee -a "$REPORT"
 fi
@@ -69,11 +69,13 @@ echo "" | tee -a "$REPORT"
 # 5. Failed SSH Login Attempts
 echo "---------- FAILED LOGIN ATTEMPTS ----------" | tee -a "$REPORT"
 
-if [ -r /var/log/secure ]; then
-    FAILED_LOGINS=$(grep -c "Failed password" /var/log/secure)
+FAILED_LOGINS=$(sudo grep -c "Failed password" /var/log/secure)
+LOG_CHECK_STATUS=$?
+
+if [ "$LOG_CHECK_STATUS" -eq 0 ] || [ "$LOG_CHECK_STATUS" -eq 1 ]; then
     echo "Failed login attempts: $FAILED_LOGINS" | tee -a "$REPORT"
 else
-    echo "INFO: Run with sudo to access security logs" | tee -a "$REPORT"
+    echo "WARNING: Unable to read security logs" | tee -a "$REPORT"
 fi
 
 echo "" | tee -a "$REPORT"
