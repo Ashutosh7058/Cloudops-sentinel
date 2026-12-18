@@ -33,4 +33,28 @@ CloudOps Sentinel is a cloud operations monitoring and security platform designe
 - logs: Application logs
 
 ### Project Status
-Phase 1: Environment Setup and Git Initialization - Completed.
+- Phase 1: Environment Setup and Git Initialization - Completed.
+- Phase 2: Linux Monitoring and Security Automation - Completed.
+- Phase 3: Prometheus and Grafana Integration - Planned.
+
+## Automation
+
+### System Health Monitoring
+- Automated execution every 5 minutes using Cron.
+- Monitors CPU, RAM, and disk utilization.
+- Generates timestamped system health reports.
+- Stores execution logs in the logs directory.
+
+### Security Auditing
+- Automated daily security audits using systemd timers.
+- Checks SSH service status.
+- Monitors firewall status.
+- Verifies SELinux enforcement.
+- Detects failed system services.
+- Counts failed SSH password attempts.
+- Generates timestamped security audit reports.
+
+### Automation Services
+- Cron: System health monitoring.
+- systemd service: Security audit execution.
+- systemd timer: Daily security audit scheduling.
