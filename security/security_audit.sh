@@ -2,7 +2,7 @@
 
 # CloudOps Sentinel - Advanced Linux Security Audit
 
-REPORT="$HOME/cloudops-sentinel/reports/security_audit_$(date +%F_%H-%M-%S).txt"
+REPORT="/home/ashutosh/cloudops-sentinel/reports/security_audit_$(date +%F_%H-%M-%S).txt"
 
 echo "========================================" | tee "$REPORT"
 echo "       CLOUDOPS SENTINEL" | tee -a "$REPORT"
@@ -69,7 +69,7 @@ echo "" | tee -a "$REPORT"
 # 5. Failed SSH Login Attempts
 echo "---------- FAILED LOGIN ATTEMPTS ----------" | tee -a "$REPORT"
 
-FAILED_LOGINS=$(sudo grep -c "Failed password" /var/log/secure)
+FAILED_LOGINS=$(grep -c "Failed password" /var/log/secure)
 LOG_CHECK_STATUS=$?
 
 if [ "$LOG_CHECK_STATUS" -eq 0 ] || [ "$LOG_CHECK_STATUS" -eq 1 ]; then
