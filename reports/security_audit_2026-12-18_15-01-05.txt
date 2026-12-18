@@ -1,0 +1,28 @@
+========================================
+       CLOUDOPS SENTINEL
+       SECURITY AUDIT REPORT
+========================================
+Hostname: localhost.localdomain
+Date: Fri Dec 18 03:01:05 PM IST 2026
+
+---------- SSH SERVICE ----------
+STATUS: SSH service is running
+
+---------- FIREWALL STATUS ----------
+STATUS: Firewall is active
+public
+  interfaces: ens160
+
+---------- SELINUX STATUS ----------
+SELinux Mode: Enforcing
+STATUS: SELinux protection enabled
+
+---------- FAILED SERVICES ----------
+STATUS: No failed system services
+
+---------- FAILED LOGIN ATTEMPTS ----------
+INFO: Run with sudo to access security logs
+
+========================================
+SECURITY AUDIT COMPLETED
+========================================

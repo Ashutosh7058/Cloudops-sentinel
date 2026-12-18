@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# CloudOps Sentinel - Linux Security Audit
+# CloudOps Sentinel - Advanced Linux Security Audit
 
 REPORT="$HOME/cloudops-sentinel/reports/security_audit_$(date +%F_%H-%M-%S).txt"
 
@@ -8,8 +8,6 @@ echo "========================================" | tee "$REPORT"
 echo "       CLOUDOPS SENTINEL" | tee -a "$REPORT"
 echo "       SECURITY AUDIT REPORT" | tee -a "$REPORT"
 echo "========================================" | tee -a "$REPORT"
-
-echo "" | tee -a "$REPORT"
 
 echo "Hostname: $(hostname)" | tee -a "$REPORT"
 echo "Date: $(date)" | tee -a "$REPORT"
@@ -32,6 +30,7 @@ echo "---------- FIREWALL STATUS ----------" | tee -a "$REPORT"
 
 if systemctl is-active --quiet firewalld; then
     echo "STATUS: Firewall is active" | tee -a "$REPORT"
+    sudo firewall-cmd --get-active-zones | tee -a "$REPORT"
 else
     echo "WARNING: Firewall is inactive" | tee -a "$REPORT"
 fi
@@ -53,26 +52,33 @@ fi
 
 echo "" | tee -a "$REPORT"
 
-# 4. Failed Login Attempts
+# 4. Failed System Services
+echo "---------- FAILED SERVICES ----------" | tee -a "$REPORT"
+FAILED_SERVICES=$(systemctl --failed --no-legend | grep -v '^$' || true)
+
+
+if [ -z "$FAILED_SERVICES" ]; then
+    echo "STATUS: No failed system services" | tee -a "$REPORT"
+else
+    echo "WARNING: Failed services detected" | tee -a "$REPORT"
+    echo "$FAILED_SERVICES" | tee -a "$REPORT"
+fi
+
+echo "" | tee -a "$REPORT"
+
+# 5. Failed SSH Login Attempts
 echo "---------- FAILED LOGIN ATTEMPTS ----------" | tee -a "$REPORT"
 
 if [ -r /var/log/secure ]; then
     FAILED_LOGINS=$(grep -c "Failed password" /var/log/secure)
     echo "Failed login attempts: $FAILED_LOGINS" | tee -a "$REPORT"
 else
-    echo "INFO: /var/log/secure is not readable; run with sudo for this check" | tee -a "$REPORT"
+    echo "INFO: Run with sudo to access security logs" | tee -a "$REPORT"
 fi
-
-echo "" | tee -a "$REPORT"
-
-# 5. Running Services
-echo "---------- RUNNING SERVICES ----------" | tee -a "$REPORT"
-
-systemctl list-units --type=service --state=running --no-legend | tee -a "$REPORT"
 
 echo "" | tee -a "$REPORT"
 
 echo "========================================" | tee -a "$REPORT"
 echo "SECURITY AUDIT COMPLETED" | tee -a "$REPORT"
 echo "Report saved at: $REPORT"
-echo "========================================"
+echo "========================================" | tee -a "$REPORT"
