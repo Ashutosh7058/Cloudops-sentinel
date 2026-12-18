@@ -1,0 +1,24 @@
+========================================
+       CLOUDOPS SENTINEL
+       SYSTEM HEALTH REPORT
+========================================
+
+Hostname: localhost.localdomain
+Operating System: Red Hat Enterprise Linux release 9.8 (Plow)
+Date: Fri Dec 18 12:11:11 PM IST 2026
+
+---------- CPU MONITORING ----------
+CPU Usage: 1.45%
+STATUS: CPU HEALTHY
+
+---------- MEMORY MONITORING ----------
+RAM Usage: 26.68%
+STATUS: MEMORY HEALTHY
+
+---------- DISK MONITORING ----------
+Disk Usage: 38%
+STATUS: DISK HEALTHY
+
+========================================
+SYSTEM HEALTH CHECK COMPLETED
+========================================

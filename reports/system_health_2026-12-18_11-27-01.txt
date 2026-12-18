@@ -1,0 +1,28 @@
+========================================
+       CLOUDOPS SENTINEL
+       SYSTEM HEALTH REPORT
+========================================
+
+Hostname: localhost.localdomain
+Operating System: Red Hat Enterprise Linux release 9.8 (Plow)
+Date: Fri Dec 18 11:27:03 AM IST 2026
+
+---------- SYSTEM UPTIME ----------
+ 11:27:03 up 26 min,  2 users,  load average: 0.02, 0.30, 0.94
+
+---------- MEMORY USAGE ----------
+               total        used        free      shared  buff/cache   available
+Mem:           3.5Gi       1.3Gi       1.7Gi        28Mi       784Mi       2.2Gi
+Swap:          2.5Gi          0B       2.5Gi
+
+---------- DISK USAGE ----------
+Filesystem             Size  Used Avail Use% Mounted on
+/dev/mapper/rhel-root   21G  7.8G   14G  38% /
+
+---------- CPU INFORMATION ----------
+Available CPU Cores: 2
+CPU Load Average (1, 5, 15 min): 0.02, 0.30, 0.94
+
+========================================
+Report generated successfully!
+========================================
