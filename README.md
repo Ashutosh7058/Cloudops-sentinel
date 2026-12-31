@@ -1,60 +1,69 @@
 # CloudOps Sentinel
 
-## Intelligent Cloud Infrastructure Monitoring & Security Platform
+### Linux Infrastructure Monitoring and Security Auditing Platform
 
-### Project Overview
-CloudOps Sentinel is a cloud operations monitoring and security platform designed to monitor Linux infrastructure, identify security risks, detect system failures, and generate alerts.
+CloudOps Sentinel is a Linux infrastructure monitoring and security auditing platform built on Red Hat Enterprise Linux 9.8. It monitors server health, identifies potential security risks, detects service failures and sends automated email alerts.
 
-### Objectives
-- Monitor Linux server health.
-- Track CPU, memory and disk utilization.
-- Identify infrastructure security risks.
-- Detect system failures.
-- Automate monitoring tasks.
-- Generate incident reports.
+## Project Features
 
-### Technology Stack
-- Red Hat Enterprise Linux 9
-- AWS
-- Python
-- Bash Scripting
-- Prometheus
-- Grafana
-- Docker
-- Terraform
-- Git and GitHub
+- Automated Linux system health monitoring.
+- CPU, memory, disk and network monitoring.
+- Security auditing for SSH, firewalld and SELinux.
+- Failed service detection.
+- Automated health reports.
+- Scheduled monitoring using Cron and systemd timers.
+- Real-time metrics monitoring with Prometheus.
+- Infrastructure dashboard using Grafana.
+- Alert management using Alertmanager.
+- Gmail email notifications.
 
-### Project Structure
-- docs: Project documentation
-- scripts: Automation scripts
-- monitoring: Monitoring configurations
-- security: Security checks
-- reports: Incident reports
-- logs: Application logs
+## Technology Stack
 
-### Project Status
-- Phase 1: Environment Setup and Git Initialization - Completed.
-- Phase 2: Linux Monitoring and Security Automation - Completed.
-- Phase 3: Prometheus and Grafana Integration - Planned.
+| Component | Technology |
+|---|---|
+| Operating System | RHEL 9.8 |
+| Monitoring | Prometheus |
+| Metrics Collection | Node Exporter |
+| Visualization | Grafana |
+| Alert Management | Alertmanager |
+| Notifications | Gmail SMTP |
+| Automation | Bash, Cron, systemd |
+| Version Control | Git and GitHub |
 
-## Automation
+## Monitoring Architecture
 
-### System Health Monitoring
-- Automated execution every 5 minutes using Cron.
-- Monitors CPU, RAM, and disk utilization.
-- Generates timestamped system health reports.
-- Stores execution logs in the logs directory.
+Node Exporter → Prometheus → Alertmanager → Gmail
 
-### Security Auditing
-- Automated daily security audits using systemd timers.
-- Checks SSH service status.
-- Monitors firewall status.
-- Verifies SELinux enforcement.
-- Detects failed system services.
-- Counts failed SSH password attempts.
-- Generates timestamped security audit reports.
+Grafana provides visualisation of infrastructure metrics collected by Prometheus.
 
-### Automation Services
-- Cron: System health monitoring.
-- systemd service: Security audit execution.
-- systemd timer: Daily security audit scheduling.
+See [System Architecture](docs/architecture.md) for more details.
+
+## Alert Rules
+
+The project includes five monitoring rules:
+
+1. High CPU Usage
+2. High Memory Usage
+3. High Disk Usage
+4. Node Exporter Down
+5. Prometheus Down
+
+## Automated Operations
+
+- System health reports generated every five minutes.
+- Daily security audits through systemd timers.
+- Automated email notifications when configured alert conditions are triggered.
+
+## Project Structure
+
+```text
+cloudops-sentinel/
+├── docs/
+│   └── architecture.md
+├── logs/
+├── monitoring/
+├── reports/
+├── scripts/
+├── security/
+├── README.md
+└── .gitignore
