@@ -35,6 +35,19 @@ CloudOps Sentinel is a Linux infrastructure monitoring and security auditing pla
 Node Exporter → Prometheus → Alertmanager → Gmail
 
 Grafana provides visualisation of infrastructure metrics collected by Prometheus.
+## Project Dashboard Screenshots
+
+### Pair 1 – Memory Utilization & Network Traffic
+
+![Memory and Network Monitoring](screenshots/grafana-memory-network.png)
+
+### Pair 2 – Disk Utilization & CPU Utilization
+
+![Disk and CPU Monitoring](screenshots/grafana-disk-cpu.png)
+
+### Pair 3 – Server Uptime & Service Health
+
+![Server Uptime and Service Health](screenshots/grafana-uptime-service-health.png)
 
 See [System Architecture](docs/architecture.md) for more details.
 
