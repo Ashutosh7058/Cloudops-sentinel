@@ -80,3 +80,19 @@ cloudops-sentinel/
 ├── security/
 ├── README.md
 └── .gitignore
+## Additional Project Evidence
+
+### Prometheus Monitoring
+![Prometheus Targets](screenshots/prometheus-targets.png)
+
+### Prometheus Alert Rules
+![Prometheus Alert Rules](screenshots/prometheus-alert-rules.png)
+
+### Alertmanager – High CPU Alert
+![High CPU Alert](screenshots/alertmanager-highcpu-alert.png)
+
+### Linux System Health Report
+![System Health Report](screenshots/system-health-report.png)
+
+### Linux Security Audit Report
+![Security Audit Report](screenshots/security-audit-report.png)
